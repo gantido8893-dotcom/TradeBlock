@@ -1,0 +1,15 @@
+﻿# dependencies
+web/node_modules/
+web/.next/
+web/.env.local
+web/.env
+
+# go
+api/.env
+api/bin/
+api/tmp/
+
+# os/editor
+.DS_Store
+*.log
+.vercel

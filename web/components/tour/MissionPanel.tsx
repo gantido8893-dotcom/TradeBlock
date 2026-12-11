@@ -97,20 +97,12 @@ export function MissionPanel() {
     }
   }
 
-  function Field({ label, k }: { label: string; k: "open" | "high" | "low" | "close" }) {
-    return (
-      <label className="block text-xs text-[var(--text)]/70">{label}
-        <select
-          value={picks[k] ?? ""}
-          onChange={(e) => setPicks((p) => ({ ...p, [k]: e.target.value ? Number(e.target.value) : undefined }))}
-          className="mt-1 w-full rounded-[6px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 font-mono text-sm text-[var(--text)]"
-        >
-          <option value="">Select</option>
-          {options.map((v, i) => <option key={`${k}-${i}-${v}`} value={v}>{fmt(v)}</option>)}
-        </select>
-      </label>
-    );
-  }
+  const fields: Array<{ label: string; k: "open" | "high" | "low" | "close" }> = [
+    { label: "Open", k: "open" },
+    { label: "High", k: "high" },
+    { label: "Low", k: "low" },
+    { label: "Close", k: "close" },
+  ];
 
   return (
     <div className="space-y-4">
@@ -131,10 +123,18 @@ export function MissionPanel() {
           <div className="mt-4 space-y-3">
             <p className="font-mono text-xs text-[var(--text)]/60">Candle: {candle ? `#${candle.idx + 1}` : "loading..."}</p>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Open" k="open" />
-              <Field label="High" k="high" />
-              <Field label="Low" k="low" />
-              <Field label="Close" k="close" />
+              {fields.map((f) => (
+                <label key={f.k} className="block text-xs text-[var(--text)]/70">{f.label}
+                  <select
+                    value={picks[f.k] ?? ""}
+                    onChange={(e) => setPicks((p) => ({ ...p, [f.k]: e.target.value ? Number(e.target.value) : undefined }))}
+                    className="mt-1 w-full rounded-[6px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 font-mono text-sm text-[var(--text)]"
+                  >
+                    <option value="">Select</option>
+                    {options.map((v, i) => <option key={`${f.k}-${i}-${v}`} value={v}>{fmt(v)}</option>)}
+                  </select>
+                </label>
+              ))}
             </div>
             <button type="button" onClick={submitMission1} disabled={busy || !candle}
               className="inline-flex h-10 items-center rounded-[6px] bg-[var(--accent)] px-4 text-sm font-medium text-[#0c0e14] disabled:opacity-50">

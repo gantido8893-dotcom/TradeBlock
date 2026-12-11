@@ -52,6 +52,30 @@ export function closeTrade(token: string, id: string) {
   return request<{ trade: Trade; session: Session }>(`/api/sessions/${id}/close`, { method: "POST" }, token);
 }
 
+export function moveStop(token: string, id: string, stopCents: number) {
+  return request<{ trade: Trade }>(
+    `/api/sessions/${id}/stop`,
+    { method: "PATCH", body: JSON.stringify({ stop_cents: stopCents }) },
+    token,
+  );
+}
+
 export function getJournal(token: string, id: string) {
   return request<{ trades: Trade[] }>(`/api/sessions/${id}/journal`, {}, token);
+}
+
+export function getProgress(token: string) {
+  return request<{ completed_mission_ids: number[] }>("/api/progress", {}, token);
+}
+
+export function answerMission(
+  token: string,
+  missionId: number,
+  body: { candle_idx: number; open_cents: number; high_cents: number; low_cents: number; close_cents: number },
+) {
+  return request<{ correct: boolean; completed: boolean }>(
+    `/api/missions/${missionId}/answer`,
+    { method: "POST", body: JSON.stringify(body) },
+    token,
+  );
 }

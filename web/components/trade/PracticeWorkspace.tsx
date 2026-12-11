@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CandleChart } from "@/components/chart/CandleChart";
-import { closeTrade, createSession, getJournal, getSession, placeOrder, stepSession } from "@/lib/api";
+import { answerMission, closeTrade, createSession, getJournal, getProgress, getSession, placeOrder, stepSession } from "@/lib/api";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { Candle, Session, Trade } from "@/lib/types";
 
